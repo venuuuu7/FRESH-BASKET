@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fresh Basket – Grocery Store Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1d2a22;--mute:#667369;--line:#e0ddd2;--acc:#1f7a4d;--accbg:#dff1e6;--warn:#8a5a00;--warnbg:#fbeccb;--bad:#b3362c;--badbg:#fbe1de;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a14;--card:#18241c;--ink:#e8f0ea;--mute:#98a89c;--line:#2a3a2f;--acc:#4cc58a;--accbg:#173a28;--warn:#e9b94e;--warnbg:#3d3012;--bad:#f0877d;--badbg:#431d19}}
+:root[data-theme="dark"]{--bg:#101a14;--card:#18241c;--ink:#e8f0ea;--mute:#98a89c;--line:#2a3a2f;--acc:#4cc58a;--accbg:#173a28;--warn:#e9b94e;--warnbg:#3d3012;--bad:#f0877d;--badbg:#431d19}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--acc);color:#fff;padding:12px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+:root[data-theme="dark"] header,:root:not([data-theme="light"]) header{color:#0b1a11}
+header h1{margin:0;font-size:20px;letter-spacing:-.3px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{all:unset;cursor:pointer;padding:7px 14px;border-radius:99px;font-weight:500;font-size:14px}
+nav button:hover{background:rgba(255,255,255,.18)}nav button.on{background:var(--card);color:var(--acc)}
+main{max-width:1120px;margin:0 auto;padding:22px 20px}
+h2{margin:0 0 2px;font-size:22px}.sub{color:var(--mute);margin:0 0 18px}h3{margin:0 0 10px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{display:block;font-size:24px}.stat span{color:var(--mute);font-size:13px}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+label{display:block;font-size:13px;color:var(--mute)}label>*:not(span){display:block;width:100%;margin-top:3px}
+.btn{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:500;cursor:pointer}
+:root:not([data-theme="light"]) .btn{color:#0b1a11}:root[data-theme="light"] .btn{color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:1px solid var(--line)}.btn.sm{padding:4px 10px;font-size:13px}.btn.red{background:var(--bad);color:#fff!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bill{display:grid;grid-template-columns:1fr 350px;gap:16px;align-items:start}
+.cart{position:sticky;top:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1;min-width:160px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 12px;border-radius:99px;cursor:pointer}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+:root:not([data-theme="light"]) .chip.on{color:#0b1a11}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tile{font:inherit;color:var(--ink);text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.tile:hover:not(:disabled){border-color:var(--acc)}.tile:disabled{opacity:.45;cursor:not-allowed}.tile b{font-size:14px;line-height:1.25}.tile small{color:var(--mute)}.tile em{font-style:normal;font-weight:700;color:var(--acc)}
+.line{display:grid;grid-template-columns:1fr auto 64px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.tot div{display:flex;justify-content:space-between;padding:2px 0;color:var(--mute)}.tot .g{color:var(--ink);font-size:20px;font-weight:700;padding-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mute);font-weight:500;font-size:13px}th,td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.wrap{overflow-x:auto}tr.click{cursor:pointer}tr.click:hover{background:var(--bg)}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700}.ok{background:var(--accbg);color:var(--acc)}.low,.soon{background:var(--warnbg);color:var(--warn)}.out,.exp{background:var(--badbg);color:var(--bad)}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end}
+.bar{display:grid;grid-template-columns:150px 1fr 36px;gap:10px;align-items:center;margin-bottom:6px;font-size:14px}.bar div{height:10px;background:var(--acc);border-radius:5px;min-width:3px}
+.empty{color:var(--mute);padding:18px;text-align:center}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:min(420px,94vw);padding:20px}dialog::backdrop{background:rgba(0,0,0,.45)}
+@media(max-width:860px){.bill{grid-template-columns:1fr}.cart{position:static}header{padding:12px 16px}main{padding:16px 12px}}
+</style></head>
+<body>
+<header><h1>Fresh Basket</h1><nav id="nav"></nav></header>
+<main id="main"></main>
+<dialog id="dlg"></dialog>
+<script>
+const KEY='fresh-basket-v1',$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const inr=n=>'₹'+(+n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=t=>new Date(t).toLocaleString([], {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+let db,S={view:'bill',q:'',cat:'All',iq:'',lowOnly:false},C=[],D=0;
+const dstr=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
+
+function seed(){
+  const P=[['Basmati Rice 5 kg','Staples',495,40,10,0,300],['Aashirvaad Atta 5 kg','Staples',265,35,10,0,90],['Toor Dal 1 kg','Staples',165,30,8,0,200],['Sugar 1 kg','Staples',48,60,15,5,400],['Tata Salt 1 kg','Staples',28,70,15,0,500],['Fortune Oil 1 L','Staples',140,25,8,5,250],['Amul Milk 500 ml','Dairy',29,8,12,0,2],['Amul Butter 100 g','Dairy',58,20,8,12,20],['Eggs (12)','Dairy',84,4,10,0,6],['Curd 400 g','Dairy',40,9,6,0,-1],['Maggi Noodles','Snacks',14,80,20,12,120],['Parle-G Biscuits','Snacks',10,90,25,12,60],['Tata Tea 250 g','Beverages',135,22,6,5,300],['Onion 1 kg','Vegetables',38,50,15,0,0],['Potato 1 kg','Vegetables',32,55,15,0,0],['Bread','Bakery',45,6,8,0,1]];
+  db={products:P.map((p,i)=>({id:'p'+(i+1),name:p[0],cat:p[1],price:p[2],stock:p[3],min:p[4],gst:p[5],exp:p[6]===0?'':dstr(p[6])})),sales:[]};
+  const picks=[[[0,1],[3,2],[4,1]],[[6,2],[15,1],[8,1]],[[1,1],[2,1],[5,1]],[[10,5],[11,6]],[[12,1],[3,1],[6,2]],[[13,2],[14,3],[4,1]],[[0,1],[7,2]],[[10,3],[6,1],[15,2]]];
+  picks.forEach((pk,k)=>{const items=pk.map(([i,q])=>{const p=db.products[i];return{id:p.id,name:p.name,q,price:p.price,gst:p.gst}});const t=calc(items,k%4===0?5:0);db.sales.push({id:uid()+k,no:'FB-'+(1001+k),ts:Date.now()-(k<5?k*5400000:(k-4)*864e5),cust:['Walk-in','Mrs. Sharma','Walk-in','Rohit','Walk-in','Walk-in','Mr. Gill','Walk-in'][k],mode:['Cash','UPI','UPI','Cash','Card','UPI','Cash','UPI'][k],items,disc:k%4===0?5:0,...t})});
+}
+function load(){try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){db=null}if(!db||!db.products)seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function calc(items,disc){
+  const sub=items.reduce((a,i)=>a+i.price*i.q,0),d=sub*disc/100;
+  const g=items.reduce((a,i)=>a+i.price*i.q*(1-disc/100)*i.gst/100,0);
+  return{sub:+sub.toFixed(2),d:+d.toFixed(2),g:+g.toFixed(2),total:+(sub-d+g).toFixed(2)};
+}
+const P=id=>db.products.find(p=>p.id===id);
+function exps(p){if(!p.exp)return null;const d=Math.ceil((new Date(p.exp+'T23:59:59')-Date.now())/864e5);return d<0?['exp','Expired']:d<=7?['soon','Expires in '+d+'d']:null}
+function stockTag(p){return p.stock<=0?['out','Out of stock']:p.stock<=p.min?['low','Low: '+p.stock]:['ok',p.stock+' in stock']}
+const today=t=>new Date(t).toDateString()===new Date().toDateString();
+
+const V=[['bill','New bill'],['inv','Inventory'],['sales','Sales'],['dash','Dashboard']];
+function render(){
+  $('#nav').innerHTML=V.map(([k,l])=>`<button class="${S.view===k?'on':''}" data-a="go" data-v="${k}">${l}</button>`).join('');
+  $('#main').innerHTML=({bill,inv,sales,dash})[S.view]();
+  if(S.view==='bill')cartUpd();
+}
+
+function bill(){
+  const cats=['All',...new Set(db.products.map(p=>p.cat))];
+  return `<h2>New bill</h2><p class="sub">Tap items to add them. Stock goes down when you complete the sale.</p>
+  <div class="bill"><div class="card"><div class="tools"><input id="q" type="search" placeholder="Search items" value="${esc(S.q)}" aria-label="Search items"></div>
+  <div class="tools" id="cats">${cats.map(c=>`<button class="chip ${S.cat===c?'on':''}" data-a="cat" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="tiles" id="tiles">${tiles()}</div></div>
+  <div class="card cart"><h3>Current bill</h3><div id="lines"></div>
+  <label style="margin-top:10px"><span>Customer (optional)</span><input id="cust" placeholder="Walk-in"></label>
+  <div class="form" style="margin:10px 0"><label><span>Discount %</span><input id="disc" type="number" min="0" max="100" value="${D}"></label><label><span>Payment</span><select id="mode"><option>Cash</option><option>UPI</option><option>Card</option></select></label></div>
+  <div class="tot" id="tot"></div><button class="btn" style="width:100%;margin-top:10px" data-a="pay">Complete sale</button></div></div>`;
+}
+function tiles(){
+  const q=S.q.toLowerCase(),a=db.products.filter(p=>(S.cat==='All'||p.cat===S.cat)&&(!q||p.name.toLowerCase().includes(q)));
+  return a.length?a.map(p=>{const t=stockTag(p);return `<button class="tile" data-a="add" data-id="${p.id}" ${p.stock<=0?'disabled':''}><b>${esc(p.name)}</b><em>${inr(p.price)}</em><small>${t[1]}</small></button>`}).join(''):'<div class="empty">No items found.</div>';
+}
+function cartUpd(){
+  $('#lines').innerHTML=C.length?C.map(c=>{const p=P(c.id);return `<div class="line"><span>${esc(p.name)}<br><small style="color:var(--mute)">${inr(p.price)} each</small></span><span class="qty"><button data-a="dec" data-id="${c.id}" aria-label="Less">−</button>${c.q}<button data-a="inc" data-id="${c.id}" aria-label="More">+</button></span><b>${inr(p.price*c.q)}</b></div>`}).join(''):'<div class="empty">No items yet.</div>';
+  const t=calc(C.map(c=>({...P(c.id),q:c.q})),D);
+  $('#tot').innerHTML=`<div><span>Subtotal</span><span>${inr(t.sub)}</span></div><div><span>Discount</span><span>−${inr(t.d)}</span></div><div><span>GST</span><span>${inr(t.g)}</span></div><div class="g"><span>Total</span><span>${inr(t.total)}</span></div>`;
+}
+function pay(){
+  if(!C.length){alert('Add at least one item first.');return}
+  for(const c of C){if(P(c.id).stock<c.q){alert('Not enough stock for '+P(c.id).name+'.');return}}
+  const items=C.map(c=>{const p=P(c.id);return{id:p.id,name:p.name,q:c.q,price:p.price,gst:p.gst}});
+  const t=calc(items,D),s={id:uid(),no:'FB-'+(1001+db.sales.length),ts:Date.now(),cust:$('#cust').value.trim()||'Walk-in',mode:$('#mode').value,items,disc:D,...t};
+  items.forEach(i=>P(i.id).stock-=i.q);db.sales.push(s);save();C=[];D=0;render();receipt(s.id);
+}
+function receipt(id){
+  const s=db.sales.find(x=>x.id===id);if(!s)return;
+  $('#dlg').innerHTML=`<h2 style="text-align:center">Fresh Basket</h2><p class="sub" style="text-align:center">${s.no} · ${fmt(s.ts)}<br>${esc(s.cust)} · ${s.mode}</p>
+  <table>${s.items.map(i=>`<tr><td>${esc(i.name)}<br><small style="color:var(--mute)">${i.q} × ${inr(i.price)}</small></td><td style="text-align:right">${inr(i.q*i.price)}</td></tr>`).join('')}</table>
+  <div class="tot" style="margin-top:8px"><div><span>Subtotal</span><span>${inr(s.sub)}</span></div><div><span>Discount (${s.disc}%)</span><span>−${inr(s.d)}</span></div><div><span>GST</span><span>${inr(s.g)}</span></div><div class="g"><span>Total</span><span>${inr(s.total)}</span></div></div>
+  <button class="btn" style="width:100%;margin-top:14px" data-a="close">Done</button>`;
+  $('#dlg').showModal();
+}
+
+function invRows(){
+  const q=S.iq.toLowerCase(),a=db.products.filter(p=>(!S.lowOnly||p.stock<=p.min)&&(!q||(p.name+p.cat).toLowerCase().includes(q)));
+  return a.length?`<div class="wrap"><table><tr><th>Item</th><th>Category</th><th>Price</th><th>Stock</th><th>GST</th><th>Expiry</th><th></th></tr>${a.map(p=>{const t=stockTag(p),e=exps(p);return `<tr><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${inr(p.price)}</td><td><span class="tag ${t[0]}">${t[1]}</span></td><td>${p.gst}%</td><td>${p.exp?`${p.exp} ${e?`<span class="tag ${e[0]}">${e[1]}</span>`:''}`:'–'}</td><td style="white-space:nowrap"><button class="btn ghost sm" data-a="restock" data-id="${p.id}">Restock</button> <button class="btn ghost sm" data-a="del" data-id="${p.id}">Delete</button></td></tr>`}).join('')}</table></div>`:'<div class="empty">No items match.</div>';
+}
+function inv(){
+  return `<h2>Inventory</h2><p class="sub">Low stock and expiry warnings show up automatically.</p>
+  <div class="card"><h3>Add an item</h3><div class="form"><label><span>Name</span><input id="n-name"></label><label><span>Category</span><input id="n-cat" list="cl" placeholder="Staples"></label><datalist id="cl">${[...new Set(db.products.map(p=>p.cat))].map(c=>`<option>${esc(c)}</option>`).join('')}</datalist><label><span>Price (₹)</span><input id="n-price" type="number" min="0" step="any"></label><label><span>Stock</span><input id="n-stock" type="number" min="0"></label><label><span>Reorder at</span><input id="n-min" type="number" min="0" value="10"></label><label><span>GST %</span><select id="n-gst"><option>0</option><option>5</option><option>12</option><option>18</option></select></label><label><span>Expiry (optional)</span><input id="n-exp" type="date"></label><button class="btn" data-a="addp">Add item</button></div></div>
+  <div class="card"><div class="tools"><input id="iq" type="search" placeholder="Search inventory" value="${esc(S.iq)}" aria-label="Search inventory"><button class="chip ${S.lowOnly?'on':''}" data-a="low">Low stock only</button></div><div id="itbl">${invRows()}</div></div>`;
+}
+function addp(){
+  const name=$('#n-name').value.trim(),price=+$('#n-price').value,stock=+$('#n-stock').value;
+  if(!name||!(price>0)||$('#n-stock').value===''){alert('Enter a name, a price above zero and the stock.');return}
+  db.products.push({id:uid(),name,cat:$('#n-cat').value.trim()||'General',price,stock,min:+$('#n-min').value||0,gst:+$('#n-gst').value,exp:$('#n-exp').value});save();render();
+}
+
+function sales(){
+  const q=(S.sq||'').toLowerCase(),a=db.sales.filter(s=>!q||(s.no+s.cust+s.mode).toLowerCase().includes(q)).slice().reverse();
+  return `<h2>Sales</h2><p class="sub">Every bill ever made. Tap a row to see the receipt.</p><div class="card"><div class="tools"><input id="sq" type="search" placeholder="Search by bill number, customer or payment" value="${esc(S.sq||'')}" aria-label="Search sales"></div><div id="stbl">${salesRows(a)}</div></div>`;
+}
+function salesRows(a){return a.length?`<div class="wrap"><table><tr><th>Bill</th><th>Date</th><th>Customer</th><th>Items</th><th>Payment</th><th style="text-align:right">Total</th></tr>${a.map(s=>`<tr class="click" data-a="rcp" data-id="${s.id}"><td>${s.no}</td><td>${fmt(s.ts)}</td><td>${esc(s.cust)}</td><td>${s.items.reduce((x,i)=>x+i.q,0)}</td><td>${s.mode}</td><td style="text-align:right">${inr(s.total)}</td></tr>`).join('')}</table></div>`:'<div class="empty">No bills found.</div>'}
+
+function dash(){
+  const td=db.sales.filter(s=>today(s.ts)),rev=td.reduce((a,s)=>a+s.total,0),units=td.reduce((a,s)=>a+s.items.reduce((x,i)=>x+i.q,0),0);
+  const low=db.products.filter(p=>p.stock<=p.min),ex=db.products.filter(p=>exps(p));
+  const m={};db.sales.forEach(s=>s.items.forEach(i=>m[i.name]=(m[i.name]||0)+i.q));
+  const top=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=top[0]?top[0][1]:1;
+  return `<h2>Dashboard</h2><p class="sub">Today at a glance.</p>
+  <div class="stats"><div class="stat"><b>${inr(rev)}</b><span>Sales today</span></div><div class="stat"><b>${td.length}</b><span>Bills today</span></div><div class="stat"><b>${units}</b><span>Items sold today</span></div><div class="stat"><b>${low.length}</b><span>Items to reorder</span></div></div>
+  <div class="two"><div class="card"><h3>Best sellers (all time)</h3>${top.map(([n,q])=>`<div class="bar"><span>${esc(n)}</span><div style="width:${q/mx*100}%"></div><b>${q}</b></div>`).join('')||'<div class="empty">No sales yet.</div>'}</div>
+  <div class="card"><h3>Needs attention</h3>${low.map(p=>`<div style="padding:3px 0"><span class="tag ${stockTag(p)[0]}">${stockTag(p)[1]}</span> ${esc(p.name)}</div>`).join('')}${ex.map(p=>`<div style="padding:3px 0"><span class="tag ${exps(p)[0]}">${exps(p)[1]}</span> ${esc(p.name)}</div>`).join('')}${!low.length&&!ex.length?'<div class="empty">All good.</div>':''}</div></div>`;
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+  if(a==='go'){S.view=b.dataset.v;render()}
+  else if(a==='cat'){S.cat=b.dataset.c;$('#cats').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.c===S.cat));$('#tiles').innerHTML=tiles()}
+  else if(a==='add'){const c=C.find(x=>x.id===id),p=P(id);if(c){if(c.q<p.stock)c.q++}else C.push({id,q:1});cartUpd()}
+  else if(a==='inc'){const c=C.find(x=>x.id===id);if(c.q<P(id).stock)c.q++;cartUpd()}
+  else if(a==='dec'){const c=C.find(x=>x.id===id);c.q--;if(c.q<=0)C=C.filter(x=>x!==c);cartUpd()}
+  else if(a==='pay')pay();
+  else if(a==='close')$('#dlg').close();
+  else if(a==='rcp')receipt(id);
+  else if(a==='low'){S.lowOnly=!S.lowOnly;render()}
+  else if(a==='addp')addp();
+  else if(a==='restock'){const n=parseInt(prompt('How many units did you receive for '+P(id).name+'?'),10);if(n>0){P(id).stock+=n;save();render()}}
+  else if(a==='del'){if(confirm('Delete this item? Old bills keep their record.')){db.products=db.products.filter(p=>p.id!==id);save();render()}}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='q'){S.q=t.value;$('#tiles').innerHTML=tiles()}
+  else if(t.id==='disc'){D=Math.max(0,Math.min(100,+t.value||0));cartUpd()}
+  else if(t.id==='iq'){S.iq=t.value;$('#itbl').innerHTML=invRows()}
+  else if(t.id==='sq'){S.sq=t.value;const q=t.value.toLowerCase();$('#stbl').innerHTML=salesRows(db.sales.filter(s=>!q||(s.no+s.cust+s.mode).toLowerCase().includes(q)).slice().reverse())}
+});
+load();render();
+</script>
+</body></html>
